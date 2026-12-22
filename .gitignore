@@ -1,0 +1,8 @@
+__pycache__/
+src/m.bin
+src/m.elf
+src/stub_gen.s
+src/sym.json
+src/img.h
+# program FNIRSI nie nalezy do nas - nie wrzucamy go
+*.bin
