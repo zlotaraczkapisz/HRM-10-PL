@@ -5,7 +5,7 @@ import funkcje as B2
 from funkcje import asm,splash,B
 from PIL import Image
 def build3():
-    b0,S=B2.build2('Wersja:V0.4 PL8');src=open(B2.B1.SRC,'rb').read();b=bytearray(b0);R=[]
+    b0,S=B2.build2('Wersja:V0.4 PL9');src=open(B2.B1.SRC,'rb').read();b=bytearray(b0);R=[]
     def put(o,new,old):
         assert bytes(b[o:o+len(old)])==old,(hex(o),bytes(b[o:o+len(old)]).hex());b[o:o+len(new)]=new;R.append((o,o+max(len(new),len(old))))
     im=splash().quantize(16,dither=Image.Dither.NONE);p=(im.getpalette()+[0]*48)[:48];px=im.tobytes()
@@ -35,5 +35,5 @@ def build3():
 if __name__=='__main__':
     want='1f4626477f69fc822602971de306bcff3f52b122296ef78bd1e8e9725885935c'
     assert hashlib.sha256(open(B2.B1.SRC,'rb').read()).hexdigest()==want,'to nie jest oryginalny V0.4'
-    b,_,_=build3();out=sys.argv[1] if len(sys.argv)>1 else 'HRM-10_V0.4_PL8.bin'
+    b,_,_=build3();out=sys.argv[1] if len(sys.argv)>1 else 'HRM-10_V0.4_PL9.bin'
     open(out,'wb').write(b);print(out,hashlib.sha256(b).hexdigest())

@@ -15,7 +15,7 @@ typedef unsigned int u32; typedef unsigned char u8; typedef int i32;
 #define XRAW  RF(0x20000e28)   /* reaktancja z firmware, 1 kHz: cewka +, kondensator - */
 #define RELOFF RD(0x20013268)
 #define RLABEL RD(0x20013270)
-#define W 6283.1853f
+#define W 6197.1142f   /* 2*pi*986.3 Hz: TIM6 = 72 MHz / 73 / 1000 probek, a nie rowne 1000 Hz */
 #define CAPM (s->mode==5||s->mode==7)
 #define CAPm (m==5||m==7)
 #define PSC1 (*(volatile u32*)0x40012c28u)

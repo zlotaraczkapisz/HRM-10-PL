@@ -1,10 +1,10 @@
-# HRM-10 po polsku
+# HRM-10 Po Polsku
 
 Polskie menu i 7 nowych trybów pomiaru dla miernika FNIRSI HRM-10 z oprogramowaniem **V0.4**.
 
 *English summary below.*
 
-![Zmiany w wersji PL8](docs/zmiany_PL8.png)
+![Zmiany w wersji PL9](docs/zmiany.png)
 
 > **Nieoficjalna przeróbka.** Projekt nie jest związany z firmą FNIRSI. Wgrywasz na własne ryzyko, a przeróbka może unieważnić gwarancję.
 
@@ -40,7 +40,7 @@ Poza tym:
    SHA-256:  1f4626477f69fc822602971de306bcff3f52b122296ef78bd1e8e9725885935c
    ```
 
-3. Pobierz i otwórz w przeglądarce plik `index.html`, wybierz oryginał i pobierz `HRM-10_V0.4_PL8.bin`. Możesz też użyć Pythona:
+3. Pobierz i otwórz w przeglądarce plik `index.html`, wybierz oryginał i pobierz `HRM-10_V0.4_PL9.bin`. Możesz też użyć Pythona:
 
    ```
    python3 nakladka/naloz.py HRM-10_V0.4_app_flashable.bin
@@ -50,7 +50,7 @@ Poza tym:
 
 4. Naładuj miernik i podłącz go do komputera przez USB.
 5. Włącz go, trzymając **lewy przycisk**. Pojawi się dysk `HRM-10 IAP`.
-6. Skopiuj na niego plik PL8 z dysku komputera, nie z sieci ani chmury.
+6. Skopiuj na niego plik PL9 z dysku komputera, nie z sieci ani chmury.
 7. Wybierz `Settings` → `Language` → `Polski`.
 
 **Powrót:** wgraj tak samo oryginalny plik V0.4. Nakładka nie zmienia bootloadera ani danych kalibracji.
@@ -84,6 +84,8 @@ Porównanie z testerem elementów, sygnał 1 kHz:
 | elektrolit 4,7 µF | 3,91 µF, ESR 9,95 Ω | 4,27 µF, ESR 9,1 Ω | PL6 |
 | elektrolit 10 µF | 8,31 µF, ESR 2,58 Ω | 9,68 µF, ESR 1,6 Ω | PL6 |
 
+Od PL9 pojemność i indukcyjność wychodzą o 1,4% większe niż w tabeli: miernik podaje sygnał 986 Hz, a wcześniejsze wersje liczyły jak dla równych 1000 Hz.
+
 Małe elektrolity wychodzą niżej, najpewniej dlatego, że ich pojemność maleje z częstotliwością. Stąd próbny tryb 125 Hz.
 
 **Jeszcze niesprawdzone na prawdziwych częściach:** cewki i tryb 125 Hz. Działają w emulatorze.
@@ -96,7 +98,7 @@ Potrzebne: Linux, Python 3, czcionka [Inter](https://rsms.me/inter/) i oryginaln
 pip install -r src/requirements.txt
 export HRM10_V04=/sciezka/HRM-10_V0.4_app_flashable.bin
 export INTER_DIR=/sciezka/do/Inter
-python3 src/buduj.py HRM-10_V0.4_PL8.bin
+python3 src/buduj.py HRM-10_V0.4_PL9.bin
 ```
 
 | Plik | Zawartość |
@@ -106,7 +108,7 @@ python3 src/buduj.py HRM-10_V0.4_PL8.bin
 | `src/modes.c` | tryby pomiaru i zapis do pliku |
 | `src/buduj.py` | składa gotowy plik |
 
-SHA-256 wersji PL8: `690f373b73229c20d391f4ac830774b6f6dfffefd66c8fcc89ffc5ab60413af5`
+SHA-256 wersji PL9: `917e0bb77f75a34deda722c7887840fb57c31af421961da2eb152c7ee7ee3c3e`
 
 ## Podziękowania
 
